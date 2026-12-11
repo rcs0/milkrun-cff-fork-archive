@@ -1,0 +1,56 @@
+# Copyright 2025 Google LLC
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# yaml-language-server: $schema=../../schemas/defaults.schema.json
+
+# liteastra.com — teams/milkrun app projects as Shared VPC service projects.
+# Select with: factories_config = { dataset = "datasets/liteastra" }
+
+projects:
+  defaults:
+    billing_account: 010A7C-BFFF89-675940
+    # prefix + project file/name → milkrun-nprd-app-0 / milkrun-prod-app-0
+    prefix: milkrun
+    locations:
+      bigquery: $locations:primary
+      logging: $locations:primary
+      storage: $locations:primary
+    labels:
+      org: liteastra-com
+      managed-by: fast-project-factory
+  merges:
+    services:
+      - logging.googleapis.com
+      - monitoring.googleapis.com
+    contacts:
+      $email_addresses:gcp-organization-admins:
+        - ALL
+  # Cooperative VPC-SC once 1-vpcsc outputs exist:
+  # overrides:
+  #   vpc_sc:
+  #     perimeter_name: $vpc_sc_perimeters:default
+  #     is_dry_run: true
+
+context:
+  email_addresses:
+    gcp-organization-admins: gcp-organization-admins@liteastra.com
+  iam_principals:
+    gcp-organization-admins: group:gcp-organization-admins@liteastra.com
+  locations:
+    primary: australia-southeast2
+    secondary: australia-southeast1
+
+output_files:
+  local_path: ~/fast-config/liteastra
+  storage_bucket: $storage_buckets:iac-0/iac-outputs

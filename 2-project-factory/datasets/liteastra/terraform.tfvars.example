@@ -1,0 +1,3 @@
+factories_config = {
+  dataset = "datasets/liteastra"
+}
